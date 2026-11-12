@@ -8,10 +8,12 @@
 # settings and window state are its own, and its saves are a copy of the author's slots 0 and 1, put back clean
 # before every start.
 
-$Game = 'D:\Downloads\SkyrimM\spec\uTorrent\Starmaker Story 1.8E'
-# Ends in " test": ModForge's and the Gallery's launchers know a folder named so is another check's copy, not
-# the author's game.
-$Test = 'D:\Downloads\SkyrimM\spec\uTorrent\Starmaker Story 1.8E - Androids test'
+# Where the author's game and this test copy are installed: a local file outside every repository, never
+# committed (%USERPROFILE%\.sms\game.props). The copies have opaque folder names, so a test copy is told from
+# the author's game by the product name it was renamed to (IsAnotherTestCopy), not by its folder's name.
+$GamePaths = ([xml](Get-Content -Raw -ErrorAction Stop (Join-Path $env:USERPROFILE '.sms\game.props'))).Project.PropertyGroup
+$Game = $GamePaths.StarmakerGame
+$Test = $GamePaths.StarmakerAndroidsTest
 $Repos = Split-Path (Split-Path (Split-Path $PSScriptRoot))
 $ModForge = Join-Path $Repos 'SMSModForge'
 $Androids = Join-Path $Repos 'SMSAndroids'
@@ -66,7 +68,10 @@ function RenameProduct([string]$from, [string]$to) {
 
 function GamesRunning { @(Get-Process -Name 'Starmaker Story' -ErrorAction SilentlyContinue) }
 
-# Another check's copy (a folder ending " test") is not the author's game.
+# Another check's copy is not the author's game. Every test copy is renamed in its own game data (ModForge's
+# "Starmaker Tests", the Gallery's "SMSGalleryTests"), so it saves apart; the author's game is "Starmaker Story".
 function IsAnotherTestCopy($process) {
-    $process.Path -and ((Split-Path (Split-Path $process.Path) -Leaf) -match ' test$')
+    if (-not $process.Path) { return $false }
+    $info = Join-Path (Split-Path $process.Path) 'Starmaker Story_Data\app.info'
+    (Test-Path $info) -and (@(Get-Content $info)[1] -ne 'Starmaker Story')
 }

@@ -16,13 +16,29 @@ Since 2026-11-02 the Androids mod ships **entirely as a ModForge pack**: `SMSAnd
 ## Build & runtime
 
 - **Target framework:** .NET Framework 4.8, `OutputType=Library` → `SMSAndroidsCore.dll`.
-- **Debug `OutputPath`:** `D:\Downloads\SkyrimM\spec\uTorrent\Starmaker Story 1.8E\BepInEx\plugins\` — Debug builds drop directly into the local game install.
+- **Debug `OutputPath`:** `$(StarmakerGame)\BepInEx\plugins\` (see **Game installs** below) — Debug builds drop directly into the local game install; `bin\Debug\` on a machine without it.
 - **Key references** (all under `..\Libraries\`): `BepInEx.dll`, `0Harmony.dll`, `Assembly-CSharp*.dll`, `GameCreator.Runtime.*.dll` (GC2), `Newtonsoft.Json.dll`, `Fullscreen.NanoSave.dll`, full `UnityEngine.*Module.dll` family.
 - Manually decompiled GC2 references live under [`SMSAndroids/ReferenceClasses/`](SMSAndroids/ReferenceClasses) — **read-only documentation**, not compiled.
 - **Testing is in the game, in a test copy** — [`Tools/Game/README.md`](Tools/Game/README.md). Never the author's game or saves. `setup-test-game.ps1 -Build` puts Debug ModForge and SMSAndroids' **test bridge** ([`Tools/Game/TestBridge`](Tools/Game/TestBridge), a test-only plugin that reads the game's scene) into `Starmaker Story 1.8E - Androids test` — **without SMSAndroidsCore**, as players have it (`-WithPlugin` adds it, for the minigame). `launch.ps1` (own desktop, muted, test save only), `ingame_check.py` (startup, places, behaviour, hh, fixes, day, migrated, moved, dialogues, ui), `look_map.py` (1080p shots of the map and talk cards), `pack_logic.py` (static logic consistency), `bridge.py` for hand-driving.
 - **The pack under test is the author's working folder, not this repo's copy.** They edit `C:\Users\gabri\source\repos\- AI Gen\sd-webui-forge-neo\output\- STARMAKER MOD-\SMSAndroidsPack`. Before any work or test, run `Tools/Game/export-pack.ps1`: it copies anything newer from there into `SMSAndroidsPack/` (add/replace only, minus `sync-exclude.txt`) and exports the `.smspack` with ModForge's own exporter. A pack fix made in JSON must go into the working folder too, or the next sync undoes it — and only while the ModForge editor is not open on it.
 - **Generated pack parts:** `Tools/Game/pack_plugin_to_pack_2026_11_02.py` builds what moved out of the plugin (the Harbor Home talk cards, the world map's character icons, the random-events and wake-up rules, the Harbor Home copies). It is idempotent; its art comes from `map_portraits.py` / `map_badges.py`. Talk-card portraits the author edits live in the pack's `UI/TalkPanel/Portraits/` (starters with `WRITE_PORTRAITS=1`, never over an existing file).
 - **What the pack is meant to do** is the mod before ModForge (`git show d42d17d:SMSAndroids/<file>`), minus the author's deliberate changes.
+
+## Game installs (moved 2026-11-12)
+
+The author moved Starmaker Story and every test copy to a new place, under opaque folder names. Where each one is now is in a single local file outside every repository, shared by all the SMS* repos and never committed: `%USERPROFILE%\.sms\game.props`.
+
+| Property | What |
+| --- | --- |
+| `StarmakerGame` | The author's own game |
+| `StarmakerAndroidsTest` | SMSAndroids' test copy (`Tools/Game`; was `Starmaker Story 1.8E - Androids test`) |
+| `StarmakerGalleryTest`, `StarmakerModForgeTest` | The Gallery's and ModForge's test copies |
+
+- `SMSAndroidsCore.csproj` imports it; `Tools/Game/test-env.ps1` and `bridge.py` read it. If a copy moves, change that file only.
+- **Never write those paths into a tracked file**, a commit message or anything pushed: name the property instead. Don't rename the folders.
+- The test copies' folders no longer end in " test" (`Tools/Game/README.md` and older notes still say "beside the real one"). `IsAnotherTestCopy` in `test-env.ps1` now knows another check's copy by the product it was renamed to in its own `Starmaker Story_Data\app.info` (anything but `Starmaker Story`).
+- The pack's 137 `externalSpritePath` values (`SMSAndroidsPack/modpack.json`, and the author's working folder) still name the old place. Nothing reads them any more: every scene has its pack-relative `sceneSprite`, which wins, and the PackPlugin dropped the fallback. Drop them the next time the pack is edited (in the working folder too, while the editor is not open on it).
+- Backups and caches that still name `D:\Downloads\SkyrimM\...` (`modpack.json.bak*`, `modpack.pre-migration-*`, `.vs`) describe the old place.
 
 ## Scene gating & load chain (the minigame)
 

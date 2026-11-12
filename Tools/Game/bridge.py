@@ -10,8 +10,10 @@ import os
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 
-TEST = r"D:\Downloads\SkyrimM\spec\uTorrent\Starmaker Story 1.8E - Androids test"
+# The test copy's folder, from the local file outside every repository (never committed).
+TEST = ET.parse(os.path.expanduser(r"~\.sms\game.props")).getroot().findtext(".//StarmakerAndroidsTest")
 FOLDERS = {"mf": r"BepInEx\plugins\SMSModForge\DebugBridge", "sa": r"BepInEx\plugins\SMSAndroidsTestBridge\DebugBridge"}
 ANSWER = re.compile(r"^\d\d:\d\d:\d\d\.\d{3} (ok|error|timeout)")
 
