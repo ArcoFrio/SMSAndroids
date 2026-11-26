@@ -201,7 +201,9 @@ The lab's six specimen vats (installed 25 Nov): 4 vanilla monsters (tentacle, wi
 Arco picked (jellyfish, doll). Folder `<Tries>\LabVats tries\`, scripts in `scripts\`.
 
 1. **Concepts** in Anima, Arco's format, with the `SmS_Style` LoRA and the `sms_style, sms_sprite` tags so they match
-   the game's sprites (`new_monsters.py`, `round*.py` for each feedback round). Other new monsters made on the way
+   the game's sprites (`new_monsters.py`, `round*.py` for each feedback round). For new monsters, use the
+   `[ANIMA]_SmS_NPC` LoRA (26 Nov 2026) on its own, with `sms_npc, full body`: Arco counts monsters as NPC art (see
+   [GUIDE-LORAS.md](GUIDE-LORAS.md)). Other new monsters made on the way
    (axolotl, two vampires, banshee, mummy, flytrap, eldritch, Tralalero) are kept in `finals\` for other uses.
    Overview sheets: `final_new_monsters.jpg`, `final_vanilla_monsters.jpg`.
 2. **Floating poses** for the vats: vanilla monsters re-posed with Qwen-Edit from their game art; new ones redrawn in

@@ -37,9 +37,24 @@ before using a LoRA. Base model for all of them: `anima-base-v1.0` (text encoder
 
 ### Style (`<FL>\Anima\Style\`)
 
-- `[ANIMA]_SmS_Style`: the Starmaker Story art style. Trigger `sms_style` plus one category: `sms_scene` (CG scenes),
-  `sms_bust` (dialogue busts), `sms_npc` (NPC portraits), `sms_sprite` (small full-body sprites; the vat monsters
-  used this). Use it on everything meant for the game.
+There are three Starmaker Story style LoRAs. **Load one per prompt:** the NPC and Sprite LoRAs reuse the main style's
+`sms_npc` and `sms_sprite` triggers with new meanings, so loading two of them mixes those meanings.
+
+- `[ANIMA]_SmS_Style`: the main style, for **scenes and busts**. The trigger is `sms_style` plus one category:
+  `sms_scene` (CG scenes) or `sms_bust` (dialogue busts). It also has two older categories, which still work:
+  `sms_npc` (the level NPCs as full-body cut-outs) and `sms_sprite` (minigame figures in the normal style). The vat
+  monsters were made with this LoRA and `sms_sprite`.
+- `[ANIMA]_SmS_NPC` (26 Nov 2026, the final epoch, 12): trigger `sms_npc`, without `sms_style`. Use it for
+  **full-body figures and other art that's neither a bust nor a scene**, in the game's normal style: the NPCs in
+  places, minigame figures, monsters. Arco counts monsters as NPC art, not Sprite. Add
+  `simple background, white background, full body` for a cut-out. The training captions had `huge breasts` and
+  `thick thighs` removed, so women come out with the game's NPC build unless the body block says otherwise. It hasn't
+  been tried yet with a character LoRA.
+- `[ANIMA]_SmS_Sprite` (26 Nov 2026, the final epoch, 16): trigger `sms_sprite`. Use it **only for chibi and strongly
+  stylized minigame sprites**: the Tabletop RPG's 8-bit characters, the cafe game's bugs, chibis. Everything it makes
+  is pixel art. Add `chibi` for a chibi and `no humans` for a creature or an object.
+- The dataset notes (`<LG>\- Games\Starmaker Story\Style|NPC|Sprite\selection_notes.md`) say what each LoRA was
+  trained on.
 - `starmaker.safetensors` (`@starmaker`) is a Civitai download, not Arco's.
 
 ### Concepts (`<FL>\Anima\Concept\`)
@@ -82,7 +97,8 @@ under long all-core / GPU loads; keep that in mind.
    `[Grabber tags]` mirrors them with WD-tagger captions so the pulls can be searched by tag; `[Grabber frames]` holds
    frames picked from gif/webm/mp4 pulls (`kohya_ss\tools\anim_frames.py`; `frames.json` records the source and
    time). Starmaker characters and the style come from the game's own files (`build_dataset.bat` ->
-   `sms_build_dataset.py`: flattened on white, cropped, upscaled with 2x-AnimeSharpV4). Raptures are CPU renders of
+   `sms_build_dataset.py`: flattened on white, cropped, upscaled with 2x-AnimeSharpV4; pixel art marked
+   `"upscale": "nearest"` in the manifest is enlarged with nearest-neighbour instead). Raptures are CPU renders of
    NIKKE's 3D models. Concepts also use pictures drawn in Forge (with the concept's earlier version or from Arco's
    sketches) and picked by eye. **Downloading needs Arco's OK, and is off while his work-safe mode is on.**
 2. **Datasets**: `<LG>\- Games\<game>\- Characters\<name>\` and `<LG>\- Concepts\<group>\<name>\` (groups `- Body`,
@@ -98,7 +114,8 @@ under long all-core / GPU loads; keep that in mind.
    covering the triggers, no caption shuffle. The style also trains AdaLN.
 5. **Running**: `train_overnight.bat` has `RUN_*` switches and the character lists; wrappers call it with one job set:
    `train_all.bat` (days), `train_nikke.bat`, `train_starmaker.bat`, `train_adhesive_bra.bat`,
-   `train_perky_breasts.bat` (`closeforge` first closes Forge for the GPU). Each job runs `finish_dataset` first,
+   `train_perky_breasts.bat`, `train_style.bat` (the main Starmaker style), `train_sms_sets.bat` (the Starmaker NPC
+   and Sprite LoRAs) (`closeforge` first closes Forge for the GPU). Each job runs `finish_dataset` first,
    skips finished jobs, and stops if under 15 GB are free. **Stop** = close the window; **resume** = run the same
    file again (`build_merged_config.py` resumes from the newest state and repairs one broken by a crash). To retrain,
    rename the final LoRA (or `delete_old_trainings.bat`). Progress: `<LG>\overnight_summary.txt`.

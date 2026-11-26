@@ -31,8 +31,13 @@ One block per line, in this order. **No quality tags** (`masterpiece`, `score_7`
 1. **LoRAs**: `<lora:[ANIMA]_SmS_Style:1>, <lora:[ANIMA]_NIKKE_<Char>:1>,` (both at 1; concept LoRAs added at the end
    of the line, the adhesive bra at 1.3).
 2. **Style**: `sms_style` + the art type: `sms_bust` (dialogue busts), `sms_npc` + `full body` (NPC art),
-   `sms_scene` (CG scenes), `sms_sprite` (small full-body sprites, used for the vat monsters). Plus `1girl` or
-   `1girl, solo, alone`.
+   `sms_scene` (CG scenes), `sms_sprite` (normal-style minigame figures, used for the vat monsters). Plus `1girl` or
+   `1girl, solo, alone`. Since 26 Nov 2026 there are two more style LoRAs, each loaded **instead of**
+   `[ANIMA]_SmS_Style`, never together with it (see [GUIDE-LORAS.md](GUIDE-LORAS.md)):
+   - `[ANIMA]_SmS_NPC` with `sms_npc, full body`, without `sms_style`, for NPC and monster figures;
+   - `[ANIMA]_SmS_Sprite` with `sms_sprite` for chibi or pixel-art minigame sprites.
+
+   Arco's saved prompts below are older and use the main style.
 3. **Character**: trigger + outfit trigger, e.g. `nkrapi, rapidefault` or `nkanis, anisdefault`.
 4. **Eyes and hair**: `red eyes, long hair, light brown hair,`
 5. **Body** (section 3).
@@ -92,7 +97,8 @@ From his older SDXL work (for size, not tags): `medium breasts` for Neon, Yan, S
 breasts` for Amber, Anis, Guilty, Frima, Tia; Viper never muscular; Centi `(abs:1.1), slim waist`. No height tags are
 used anywhere.
 
-**Monsters** (vat monsters, Nov 2026) used the same body logic in `sms_sprite` full-body form (`mature female,
+**Monsters** (vat monsters, Nov 2026; made with the main style before the NPC LoRA existed, and Arco now counts
+monsters as NPC art, so new ones would use `[ANIMA]_SmS_NPC`) used the same body logic in `sms_sprite` full-body form (`mature female,
 curvy, wide hips, thick thighs, narrow waist, toned stomach` plus a breast size). Arco's notes: larger breasts and a
 heavier weight suited the jellyfish; for her floating pose he suggested `uneven breasts` / `bouncing breasts` for
 buoyancy, then picked seed 9993 with its motion lines removed; the vanilla monsters keep their game proportions
