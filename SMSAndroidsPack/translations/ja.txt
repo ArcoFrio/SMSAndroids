@@ -10647,8 +10647,8 @@ quest.BeachsideVisitorsAndroids.title = 休憩（アンドロイド）
 quest.BeachsideVisitorsAndroids.description = たまには足を伸ばして、ビーチの向こう側へ行ってみることにした。この場所には、なぜか惹きつけられる不思議な感覚があるんだ。
 
 # A task, as the journal lists it (VisitTheRemoteArea)
-# en: Relax at the Remote Area by the Beach daily.
-quest.BeachsideVisitorsAndroids.task.VisitTheRemoteArea.name = ビーチの「辺鄙な場所（Remote Area）」で毎日リラックスする。
+# en: Relax at the Remote Area every day.
+quest.BeachsideVisitorsAndroids.task.VisitTheRemoteArea.name = 毎日、遠隔エリアでリラックスする。
 
 [Quest: Beachside Visitors (Androids)]
 
@@ -10661,8 +10661,8 @@ quest.BeachsideVisitorsAndroids2.title = ビーチサイドの来訪者（アン
 quest.BeachsideVisitorsAndroids2.description = ビーチの「辺鄙な場所」で空を見上げていたら、巨大な飛行物体が見えたんだ。まばゆい光を放った後、消えてしまった。あれは何だったんだろう？ 頭がおかしくなったわけじゃないよ！\n突然現れた科学者が、そのことについて詳しいと教えてくれた。
 
 # A task, as the journal lists it (MeetTheScientistIn)
-# en: Meet the scientist in the Facility by the beach mountains.
-quest.BeachsideVisitorsAndroids2.task.MeetTheScientistIn.name = ビーチの山側にある施設で、その科学者に会う。
+# en: Meet the scientist at the Facility, next to the Remote Area.
+quest.BeachsideVisitorsAndroids2.task.MeetTheScientistIn.name = 遠隔エリアの隣にある施設で科学者に会う。
 
 # A task, as the journal lists it (KeepRelaxingAtThe)
 # en: Keep relaxing at the Remote Area. Maybe something will happen?
@@ -10673,8 +10673,8 @@ quest.BeachsideVisitorsAndroids2.task.KeepRelaxingAtThe.name = 「辺鄙な場�
 quest.BeachsideVisitorsAndroids2.task.ParanormalPhenomena.name = 超常現象
 
 # A task, as the journal lists it (TalkToAmberAbout)
-# en: Talk to Amber about what you saw at the Facility.
-quest.BeachsideVisitorsAndroids2.task.TalkToAmberAbout.name = 施設で目撃したことについて、アンバーと話す。
+# en: Go to the Facility and tell Amber what you saw.
+quest.BeachsideVisitorsAndroids2.task.TalkToAmberAbout.name = 施設に行き、見たことをアンバーに話す。
 
 # The paragraph under the quest's title once the task 'TalkToAmberAbout' is done
 # en: Amber gave me an unpaid intern job. Despite it being a job, I just have to relax at the beach most of the time?
@@ -10689,8 +10689,8 @@ quest.BeachsideVisitorsAndroids2.task.RelaxAtTheRemote.name = 「遠隔エリア
 quest.BeachsideVisitorsAndroids2.task.ParanormalPhenomena2.name = 超常現象
 
 # A task, as the journal lists it (DiscussWithAmberAbout)
-# en: Discuss with Amber about all the beachside visitors in the Facility.
-quest.BeachsideVisitorsAndroids2.task.DiscussWithAmberAbout.name = 施設を訪れるビーチの来訪者たちについて、アンバーと話し合う。
+# en: Go to the Facility and talk to Amber about the visitors.
+quest.BeachsideVisitorsAndroids2.task.DiscussWithAmberAbout.name = 施設に行き、来訪者たちについてアンバーと話す。
 
 # A task, as the journal lists it (GoToTheRemote)
 # en: Go to the Remote Area and relax a bit more. No one knows what the future might bring, eh?

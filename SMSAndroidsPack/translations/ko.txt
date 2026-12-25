@@ -10635,8 +10635,8 @@ quest.BeachsideVisitorsAndroids.title = 휴식 취하기 (안드로이드)
 quest.BeachsideVisitorsAndroids.description = 기분 전환도 할 겸 해변 반대편으로 가 보기로 했어요. 왠지 모르게 그곳이 저를 끌어당기는 듯한 기묘한 느낌이 들거든요.
 
 # A task, as the journal lists it (VisitTheRemoteArea)
-# en: Relax at the Remote Area by the Beach daily.
-quest.BeachsideVisitorsAndroids.task.VisitTheRemoteArea.name = 해변 외딴 구역에서 매일 휴식을 취하세요.
+# en: Relax at the Remote Area every day.
+quest.BeachsideVisitorsAndroids.task.VisitTheRemoteArea.name = 매일 외딴 구역에서 휴식을 취하세요.
 
 [Quest: Beachside Visitors (Androids)]
 
@@ -10649,8 +10649,8 @@ quest.BeachsideVisitorsAndroids2.title = 해변의 방문객 (안드로이드)
 quest.BeachsideVisitorsAndroids2.description = 해변 외딴 구역에서 하늘을 보다가 거대한 비행 물체를 봤어요. 그러더니 눈부신 섬광과 함께 사라져 버렸죠. 대체 뭐였을까요? 저 미친 거 아니에요!\n갑자기 나타난 과학자가 그 물체에 대해 잘 알고 있다고 하더군요.
 
 # A task, as the journal lists it (MeetTheScientistIn)
-# en: Meet the scientist in the Facility by the beach mountains.
-quest.BeachsideVisitorsAndroids2.task.MeetTheScientistIn.name = 해변가 산 근처 시설에 있는 과학자를 만나 보세요.
+# en: Meet the scientist at the Facility, next to the Remote Area.
+quest.BeachsideVisitorsAndroids2.task.MeetTheScientistIn.name = 외딴 구역 옆 시설에서 과학자를 만나세요.
 
 # A task, as the journal lists it (KeepRelaxingAtThe)
 # en: Keep relaxing at the Remote Area. Maybe something will happen?
@@ -10661,8 +10661,8 @@ quest.BeachsideVisitorsAndroids2.task.KeepRelaxingAtThe.name = 외딴 구역에�
 quest.BeachsideVisitorsAndroids2.task.ParanormalPhenomena.name = 초자연적 현상
 
 # A task, as the journal lists it (TalkToAmberAbout)
-# en: Talk to Amber about what you saw at the Facility.
-quest.BeachsideVisitorsAndroids2.task.TalkToAmberAbout.name = 시설에서 목격한 일에 대해 앰버와(과) 이야기하세요.
+# en: Go to the Facility and tell Amber what you saw.
+quest.BeachsideVisitorsAndroids2.task.TalkToAmberAbout.name = 시설에 가서 앰버에게 본 것을 이야기하세요.
 
 # The paragraph under the quest's title once the task 'TalkToAmberAbout' is done
 # en: Amber gave me an unpaid intern job. Despite it being a job, I just have to relax at the beach most of the time?
@@ -10677,8 +10677,8 @@ quest.BeachsideVisitorsAndroids2.task.RelaxAtTheRemote.name = 외딴 구역에�
 quest.BeachsideVisitorsAndroids2.task.ParanormalPhenomena2.name = 초자연적 현상
 
 # A task, as the journal lists it (DiscussWithAmberAbout)
-# en: Discuss with Amber about all the beachside visitors in the Facility.
-quest.BeachsideVisitorsAndroids2.task.DiscussWithAmberAbout.name = 시설 내 해변을 찾는 방문객들에 대해 앰버와(과) 상의하세요.
+# en: Go to the Facility and talk to Amber about the visitors.
+quest.BeachsideVisitorsAndroids2.task.DiscussWithAmberAbout.name = 시설에 가서 앰버와 방문객들에 대해 이야기하세요.
 
 # A task, as the journal lists it (GoToTheRemote)
 # en: Go to the Remote Area and relax a bit more. No one knows what the future might bring, eh?

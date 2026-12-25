@@ -10633,8 +10633,8 @@ quest.BeachsideVisitorsAndroids.title = 休息一下（仿生人）
 quest.BeachsideVisitorsAndroids.description = 我决定活动活动筋骨，去海滩的另一头看看。那个地方有种奇妙的感觉，深深吸引着我。
 
 # A task, as the journal lists it (VisitTheRemoteArea)
-# en: Relax at the Remote Area by the Beach daily.
-quest.BeachsideVisitorsAndroids.task.VisitTheRemoteArea.name = 每天在海边的偏远区域放松一下。
+# en: Relax at the Remote Area every day.
+quest.BeachsideVisitorsAndroids.task.VisitTheRemoteArea.name = 每天去偏远区域放松一下。
 
 [Quest: Beachside Visitors (Androids)]
 
@@ -10647,8 +10647,8 @@ quest.BeachsideVisitorsAndroids2.title = 海边的访客（仿生人）
 quest.BeachsideVisitorsAndroids2.description = 我在海边偏远区域仰望天空时，看到一个巨大的飞行物体，它在闪过一道强光后就消失了。那是什么？我发誓我没疯！\n一位科学家突然出现，说她对那个物体了解一些情况。
 
 # A task, as the journal lists it (MeetTheScientistIn)
-# en: Meet the scientist in the Facility by the beach mountains.
-quest.BeachsideVisitorsAndroids2.task.MeetTheScientistIn.name = 去海边山脚下的设施里见见那位科学家。
+# en: Meet the scientist at the Facility, next to the Remote Area.
+quest.BeachsideVisitorsAndroids2.task.MeetTheScientistIn.name = 去偏远区域旁边的设施见那位科学家。
 
 # A task, as the journal lists it (KeepRelaxingAtThe)
 # en: Keep relaxing at the Remote Area. Maybe something will happen?
@@ -10659,8 +10659,8 @@ quest.BeachsideVisitorsAndroids2.task.KeepRelaxingAtThe.name = 继续在偏远�
 quest.BeachsideVisitorsAndroids2.task.ParanormalPhenomena.name = 超自然现象
 
 # A task, as the journal lists it (TalkToAmberAbout)
-# en: Talk to Amber about what you saw at the Facility.
-quest.BeachsideVisitorsAndroids2.task.TalkToAmberAbout.name = 和 琥珀 谈谈你在设施里看到的事情。
+# en: Go to the Facility and tell Amber what you saw.
+quest.BeachsideVisitorsAndroids2.task.TalkToAmberAbout.name = 去设施，把你看到的事告诉琥珀。
 
 # The paragraph under the quest's title once the task 'TalkToAmberAbout' is done
 # en: Amber gave me an unpaid intern job. Despite it being a job, I just have to relax at the beach most of the time?
@@ -10675,8 +10675,8 @@ quest.BeachsideVisitorsAndroids2.task.RelaxAtTheRemote.name = 再去偏远区域
 quest.BeachsideVisitorsAndroids2.task.ParanormalPhenomena2.name = 超自然现象
 
 # A task, as the journal lists it (DiscussWithAmberAbout)
-# en: Discuss with Amber about all the beachside visitors in the Facility.
-quest.BeachsideVisitorsAndroids2.task.DiscussWithAmberAbout.name = 和 琥珀 讨论设施里那些海滩访客的事。
+# en: Go to the Facility and talk to Amber about the visitors.
+quest.BeachsideVisitorsAndroids2.task.DiscussWithAmberAbout.name = 去设施，和琥珀聊聊那些访客。
 
 # A task, as the journal lists it (GoToTheRemote)
 # en: Go to the Remote Area and relax a bit more. No one knows what the future might bring, eh?

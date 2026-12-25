@@ -10917,8 +10917,8 @@ quest.BeachsideVisitorsAndroids.title = Eine Pause machen (Androiden)
 quest.BeachsideVisitorsAndroids.description = Ich habe beschlossen, meine Beine zu vertreten und einmal die andere Seite des Strandes zu besuchen. Es gibt dieses seltsame Gefühl an diesem Ort, das mich dorthin zieht.
 
 # A task, as the journal lists it (VisitTheRemoteArea)
-# en: Relax at the Remote Area by the Beach daily.
-quest.BeachsideVisitorsAndroids.task.VisitTheRemoteArea.name = Entspannen Sie täglich im abgelegenen Bereich am Strand.
+# en: Relax at the Remote Area every day.
+quest.BeachsideVisitorsAndroids.task.VisitTheRemoteArea.name = Entspannen Sie jeden Tag im abgelegenen Gebiet.
 
 [Quest: Beachside Visitors (Androids)]
 
@@ -10931,8 +10931,8 @@ quest.BeachsideVisitorsAndroids2.title = Strandbesucher (Androiden)
 quest.BeachsideVisitorsAndroids2.description = Als ich in den abgelegenen Bereich des Strandes in den Himmel schaute, sah ich ein riesiges fliegendes Gebilde, das dann nach einem hellen Lichtblitz verschwand. Was war das? Ich schwöre, ich bin nicht verrückt!\nEine Wissenschaftlerin erschien aus dem Nichts und sagte mir, sie wisse mehr darüber.
 
 # A task, as the journal lists it (MeetTheScientistIn)
-# en: Meet the scientist in the Facility by the beach mountains.
-quest.BeachsideVisitorsAndroids2.task.MeetTheScientistIn.name = Treffen Sie den Wissenschaftler in der Einrichtung bei den Strandbergen.
+# en: Meet the scientist at the Facility, next to the Remote Area.
+quest.BeachsideVisitorsAndroids2.task.MeetTheScientistIn.name = Treffen Sie die Wissenschaftlerin in der Einrichtung neben dem abgelegenen Gebiet.
 
 # A task, as the journal lists it (KeepRelaxingAtThe)
 # en: Keep relaxing at the Remote Area. Maybe something will happen?
@@ -10943,8 +10943,8 @@ quest.BeachsideVisitorsAndroids2.task.KeepRelaxingAtThe.name = Entspannen Sie si
 quest.BeachsideVisitorsAndroids2.task.ParanormalPhenomena.name = Paranormale Phänomene
 
 # A task, as the journal lists it (TalkToAmberAbout)
-# en: Talk to Amber about what you saw at the Facility.
-quest.BeachsideVisitorsAndroids2.task.TalkToAmberAbout.name = Sprechen Sie mit Amber über das, was Sie in der Einrichtung gesehen haben.
+# en: Go to the Facility and tell Amber what you saw.
+quest.BeachsideVisitorsAndroids2.task.TalkToAmberAbout.name = Gehen Sie zur Einrichtung und erzählen Sie Amber, was Sie gesehen haben.
 
 # The paragraph under the quest's title once the task 'TalkToAmberAbout' is done
 # en: Amber gave me an unpaid intern job. Despite it being a job, I just have to relax at the beach most of the time?
@@ -10959,8 +10959,8 @@ quest.BeachsideVisitorsAndroids2.task.RelaxAtTheRemote.name = Entspannen Sie sic
 quest.BeachsideVisitorsAndroids2.task.ParanormalPhenomena2.name = Paranormale Phänomene
 
 # A task, as the journal lists it (DiscussWithAmberAbout)
-# en: Discuss with Amber about all the beachside visitors in the Facility.
-quest.BeachsideVisitorsAndroids2.task.DiscussWithAmberAbout.name = Besprechen Sie mit Amber über alle Strandbesucher in der Einrichtung.
+# en: Go to the Facility and talk to Amber about the visitors.
+quest.BeachsideVisitorsAndroids2.task.DiscussWithAmberAbout.name = Gehen Sie zur Einrichtung und sprechen Sie mit Amber über die Besucher.
 
 # A task, as the journal lists it (GoToTheRemote)
 # en: Go to the Remote Area and relax a bit more. No one knows what the future might bring, eh?
