@@ -39,7 +39,7 @@ namespace SMSGallery
     public class SaveManager : BaseUnityPlugin
     {
         #region Plugin Info
-        public const string pluginGuid = "treboy.starmakerstory.smsgallery.savemanager";
+        public const string pluginGuid = "mrmodman.starmakerstory.smsgallery.savemanager";
         #endregion
 
         private static SaveManager instance;

@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("SMMorePopularCharacters")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("Starmaker Androids")]
+[assembly: AssemblyDescription("BepInEx plugin of the Androids mod for Starmaker Story 1.8E.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("SMMorePopularCharacters")]
-[assembly: AssemblyCopyright("Copyright ©  2025")]
+[assembly: AssemblyCompany("Mr ModMan")]
+[assembly: AssemblyProduct("Starmaker Androids")]
+[assembly: AssemblyCopyright("")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -30,4 +30,4 @@ using System.Runtime.InteropServices;
 //      Revision
 //
 [assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion(SMSAndroidsCore.Core.pluginVersion)]

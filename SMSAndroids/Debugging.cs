@@ -34,7 +34,7 @@ namespace SMSAndroidsCore
     internal class Debugging : BaseUnityPlugin
     {
         #region Plugin Info
-        public const string pluginGuid = "treboy.starmakerstory.smsandroidscore.debug";
+        public const string pluginGuid = "mrmodman.starmakerstory.smsandroidscore.debug";
         #endregion
 
         private Dictionary<IdString, GlobalVariableChangeTracker> variableTrackers = new Dictionary<IdString, GlobalVariableChangeTracker>();

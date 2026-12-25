@@ -25,7 +25,7 @@ namespace SMSAndroidsCore
     internal class MainStory : BaseUnityPlugin
     {
         #region Plugin Info
-        public const string pluginGuid = "treboy.starmakerstory.smsandroidscore.mainstory";
+        public const string pluginGuid = "mrmodman.starmakerstory.smsandroidscore.mainstory";
         #endregion
 
         public static bool loadedStory = false;

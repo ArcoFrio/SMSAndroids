@@ -30,7 +30,7 @@ namespace SMSAndroidsCore
     internal class Schedule : BaseUnityPlugin
     {
         #region Plugin Info
-        public const string pluginGuid = "treboy.starmakerstory.smsandroidscore.schedule";
+        public const string pluginGuid = "mrmodman.starmakerstory.smsandroidscore.schedule";
         #endregion
 
         public static bool loadedSchedule = false;

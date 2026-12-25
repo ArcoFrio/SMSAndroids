@@ -36,7 +36,7 @@ namespace SMSAndroidsCore
     internal class Characters : BaseUnityPlugin
     {
         #region Plugin Info
-        public const string pluginGuid = "treboy.starmakerstory.smsandroidscore.characters";
+        public const string pluginGuid = "mrmodman.starmakerstory.smsandroidscore.characters";
         #endregion
 
         // ── 21 character base bust references ─────────────────────────────

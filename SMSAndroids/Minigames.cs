@@ -21,7 +21,7 @@ namespace SMSAndroidsCore
     internal class Minigames : BaseUnityPlugin
     {
         #region Plugin Info
-        public const string pluginGuid = "treboy.starmakerstory.smsandroidscore.minigames";
+        public const string pluginGuid = "mrmodman.starmakerstory.smsandroidscore.minigames";
         #endregion
         public static Minigames Instance;
         public static bool loadedMinigame;

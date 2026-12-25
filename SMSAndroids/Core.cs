@@ -13,7 +13,7 @@ namespace SMSAndroidsCore
     public class Core : BaseUnityPlugin
     {
         #region Plugin Info
-        public const string pluginGuid = "treboy.starmakerstory.smsandroidscore.core";
+        public const string pluginGuid = "mrmodman.starmakerstory.smsandroidscore.core";
         public const string pluginName = "Androids Core";
         public const string pluginVersion = "0.7.0";
         #endregion
