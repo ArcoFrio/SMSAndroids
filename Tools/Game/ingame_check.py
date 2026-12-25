@@ -1101,6 +1101,10 @@ def area_fixes():
         tv = ask(mf, "inspect X_Movies", area)
         if "active True" not in tv:
             find("error", area, "%s: the TV (X_Movies) is not on while the show plays: %s" % (show, tv[:120]))
+        # From the second show on, this also proves the show before it was cleared.
+        during = pvar("HarborHome_LastMovie")
+        if during in COUNTERS:
+            find("error", area, "%s: HarborHome_LastMovie still says %s while the show plays" % (show, during))
         movie, _ = run_dialogue_to_end(area, only="HHMovie" + show)
         follow = ""
         for _ in range(10):
@@ -1108,11 +1112,17 @@ def area_fixes():
             if "(none)" not in follow:
                 break
             time.sleep(0.5)
-        log(area, "after " + show, {"follow": follow, "counter": gget(counter)})
+        log(area, "after " + show, {"follow": follow, "counter": gget(counter), "last movie": pvar("HarborHome_LastMovie")})
         if "AnisRandomMovie01" not in follow:
             find("error", area, "%s: AnisRandomMovie01 did not follow the show (line: %s)" % (show, follow[8:120]))
+        if pvar("HarborHome_LastMovie") != show:
+            find("error", area, "%s: while the follow-up plays HarborHome_LastMovie is %s" % (show, pvar("HarborHome_LastMovie")))
         run_dialogue_to_end(area)
         time.sleep(2)
+        if pvar("HarborHome_LastMovie") != show:
+            find("error", area, "%s: after the follow-up HarborHome_LastMovie is %s" % (show, pvar("HarborHome_LastMovie")))
+        if pvar("HarborHome_MovieOver") != "false":
+            find("error", area, "%s: after the follow-up HarborHome_MovieOver is %s" % (show, pvar("HarborHome_MovieOver")))
         want = (episode + 1) % count
         got = int(float(gget(counter)))
         if got != want:
@@ -1144,11 +1154,137 @@ def area_fixes():
         find("error", area, "after the news, the game's claudia-newsseen is %s" % gget("claudia-newsseen"))
     log(area, "game movie variables", {"before": before, "after": after})
     errors(area, "movie night")
+    # With Rapi in the room too, Anis's pre-movie dialogue stands aside for the shared one; with her elsewhere
+    # (the control) the same click starts it.
+    for name, value in (("Voyeur_SeenRapi", "true"), ("HarborHome_Visit_Rapi", "true"), ("Location_Rapi", "HarborHomeLivingRoomCouchright"),
+                        ("Location_Anis", "HarborHomeLivingRoomCouchleft"), ("HarborHome_TalkSelected", "")):
+        pset(name, value)
+    time.sleep(1)
+    ask(mf, "press " + talk_card(area), area)
+    time.sleep(2.5)
+    both = ask(mf, "line", area)
+    log(area, "Anis clicked with Rapi here", {"line": both, "selected": pvar("HarborHome_TalkSelected")})
+    if "AnisDialogueHHDefaultMovie" in both:
+        find("error", area, "with Rapi in the room too, Anis's solo pre-movie dialogue still started")
+    run_dialogue_to_end(area)
+    pset("Location_Rapi", "HarborHomeKitchenFridge")
+    pset("HarborHome_TalkSelected", "")
+    time.sleep(1)
+    ask(mf, "press " + talk_card(area), area)
+    time.sleep(2.5)
+    alone = ask(mf, "line", area)
+    log(area, "Anis clicked with Rapi elsewhere", {"line": alone})
+    if "AnisDialogueHHDefaultMovie" not in alone:
+        find("error", area, "with Rapi in the kitchen, Anis's pre-movie dialogue did not start (line: %s)" % alone[8:120])
     stop()
     scan_logs(area)
 
 
 # --------------------------------------------------------------------------------------------- day
+def area_roaming():
+    """HarborHome_Roaming off keeps every visitor where they are, arrivals into the house included; back on they move.
+    The player waits in the kitchen, so nobody here is held by the rule that keeps people in the player's own room."""
+    area = "roaming"
+    launch()
+    for name, value in (("HarborHome_Bought", "true"), ("HarborHome_FirstVisited", "true"), ("HarborHome_Visit_Anis", "true"),
+                        ("HarborHome_Visit_Rapi", "true"), ("Voyeur_SeenAnis", "true"), ("Voyeur_SeenRapi", "true"),
+                        ("HarborHome_VisitList", '["Anis","Rapi"]')):
+        pset(name, value)
+
+    def put(anis, rapi):
+        for who, spot in (("Anis", anis), ("Rapi", rapi)):
+            pset("Location_" + who, spot)
+            pset("HarborHome_Slot_" + who, spot)
+        pset("HarborHome_Occupied", '["%s","%s"]' % (anis, rapi))
+
+    def moves_within(seconds, who, start):
+        """How long until who has left the spot they started on, or None."""
+        began = time.time()
+        while time.time() - began < seconds:
+            if pvar("Location_" + who) != start:
+                return round(time.time() - began, 1)
+            time.sleep(1)
+        return None
+
+    couch, pool, bed, lab = "HarborHomeLivingRoomCouchleft", "HarborHomePoolTanningleft", "HarborHomeBedroomBedleft", "MountainLabRoomNikkeAnis"
+    pset("HarborHome_Roaming", "false")
+    put(couch, bed)
+    time.sleep(1)
+    run_dialogue_to_end(area)
+    travel("pack:%s.HarborHomeKitchen" % PACK_ID, area)
+    run_dialogue_to_end(area)
+    # Off: the timers run out well inside this (45 s at most), and still nobody goes.
+    put(couch, pool)
+    log(area, "roaming off, starting", {"Anis": couch, "Rapi": pool})
+    for who, start, seconds in (("Anis", couch, 60), ("Rapi", pool, 5)):
+        took = moves_within(seconds, who, start)
+        if took is not None:
+            find("error", area, "with HarborHome_Roaming false, %s left %s after %s s" % (who, start, took))
+    # On (the control): the same two, on the same spots, go.
+    pset("HarborHome_Roaming", "true")
+    took = {"Anis": moves_within(50, "Anis", couch)}
+    took["Rapi"] = moves_within(50, "Rapi", pool)
+    log(area, "roaming back on, seconds until they left", took)
+    for who, seconds in took.items():
+        if seconds is None:
+            find("error", area, "with HarborHome_Roaming true again, %s never moved" % who)
+    # An invited visitor outside the house waits too, and comes in once it is back on.
+    pset("HarborHome_Roaming", "false")
+    time.sleep(1)
+    pset("Location_Anis", lab)
+    time.sleep(2)
+    took = moves_within(50, "Anis", lab)
+    if took is not None:
+        find("error", area, "with HarborHome_Roaming false, Anis came into the house from her lab room after %s s" % took)
+    pset("HarborHome_Roaming", "true")
+    took = moves_within(50, "Anis", lab)
+    log(area, "roaming back on, seconds until Anis came in", {"took": took, "now": pvar("Location_Anis")})
+    if took is None or not pvar("Location_Anis").startswith("HarborHome"):
+        find("error", area, "with HarborHome_Roaming true again, Anis did not come in from her lab room (%s)" % pvar("Location_Anis"))
+    errors(area, "the roaming switch")
+    # Bad weather: Anis does not roam to the pool. Every other spot is taken, so the pool is the only free one: a pick
+    # that can reach it lands there every time, and one that cannot falls back to the plain living room.
+    others = [s for s in json.loads(pvar("HarborHome_Spots")) if "Pool" not in s]
+    pools = [s for s in json.loads(pvar("HarborHome_Spots")) if "Pool" in s]
+    travel("vanilla:5_MyRoom", area)    # out of the house, so no room is held by the player being in it
+    run_dialogue_to_end(area)
+
+    def pick_from(who, start):
+        """Where who roams to from start, with only the pool free."""
+        pset("HarborHome_Roaming", "false")
+        pset("HarborHome_VisitList", '["%s"]' % who)
+        pset("Location_" + who, start)
+        pset("HarborHome_Slot_" + who, "")
+        pset("HarborHome_Occupied", json.dumps(others, separators=(",", ":")))
+        time.sleep(0.5)
+        pset("HarborHome_Roaming", "true")
+        return moves_within(55, who, start), pvar("Location_" + who)
+
+    starts = ["HarborHomeBedroomBedleft", "HarborHomeClosetChangingleft", "HarborHomeKitchenFridge", "HarborHomeLivingRoomCouchleft", lab]
+    gset("snowy-day", "false")
+    gset("rainy-day", "true")
+    time.sleep(1)
+    for start in starts:
+        took, went = pick_from("Anis", start)
+        log(area, "in the rain, Anis from " + start, {"took": took, "went": went})
+        if took is None or went in pools:
+            find("error", area, "in the rain, Anis from %s: went to %s after %s s" % (start, went, took))
+    # Someone not on the list still goes (the control for the list), and so does Anis in clear weather.
+    took, went = pick_from("Rapi", "HarborHomeKitchenFridge")
+    log(area, "in the rain, Rapi from the kitchen", {"took": took, "went": went})
+    if went not in pools:
+        find("error", area, "in the rain, Rapi went to %s, not the pool, with only the pool free" % went)
+    gset("rainy-day", "false")
+    time.sleep(1)
+    took, went = pick_from("Anis", "HarborHomeKitchenFridge")
+    log(area, "in clear weather, Anis from the kitchen", {"took": took, "went": went})
+    if went not in pools:
+        find("error", area, "in clear weather, Anis went to %s, not the pool, with only the pool free" % went)
+    errors(area, "no pool in bad weather")
+    stop()
+    scan_logs(area)
+
+
 def area_day():
     """Sleeping into the next day: the pack's daily resets and the rules that run on a new day."""
     area = "day"
@@ -1160,7 +1296,11 @@ def area_day():
     pset("GiftShop_BuildCounter", "2")
     pset("DailyProc_Gifting_Anis", "true")
     pset("SecretBeach_ActionToday", "true")
+    pset("HarborHome_LastMovie", "Scifi")
+    pset("HarborHome_Roaming", "false")
     time.sleep(3)
+    if pvar("HarborHome_LastMovie") != "Scifi":
+        find("error", area, "HarborHome_LastMovie did not take Scifi before sleeping: %s" % pvar("HarborHome_LastMovie"))
     before = {"Day": gget("Day"), **{"Location_" + w: pvar("Location_" + w) for w in met + ["Amber", "Claire"]}}
     log(area, "before sleeping", before)
     travel("vanilla:5_MyRoom", area)
@@ -1198,8 +1338,13 @@ def area_day():
     shot("morning_settled")
     after = {"Day": day, **{"Location_" + w: pvar("Location_" + w) for w in met + ["Amber", "Claire"]},
              "DailyProc_Gifting_Anis": pvar("DailyProc_Gifting_Anis"), "SecretBeach_ActionToday": pvar("SecretBeach_ActionToday"),
-             "Voyeur_TargetsLeftCount": pvar("Voyeur_TargetsLeftCount"), "GiftShop_BuildCounter": pvar("GiftShop_BuildCounter")}
+             "Voyeur_TargetsLeftCount": pvar("Voyeur_TargetsLeftCount"), "GiftShop_BuildCounter": pvar("GiftShop_BuildCounter"),
+             "HarborHome_LastMovie": pvar("HarborHome_LastMovie"), "HarborHome_Roaming": pvar("HarborHome_Roaming")}
     log(area, "after sleeping", after)
+    if after["HarborHome_Roaming"] != "true":
+        find("error", area, "HarborHome_Roaming (refreshed daily) is still %s the next morning" % after["HarborHome_Roaming"])
+    if after["HarborHome_LastMovie"] == "Scifi":
+        find("error", area, "HarborHome_LastMovie (refreshed daily) still says Scifi the next morning")
     if after["DailyProc_Gifting_Anis"] != "false":
         find("error", area, "DailyProc_Gifting_Anis (refreshed daily) is still %s the next morning" % after["DailyProc_Gifting_Anis"])
     if after["SecretBeach_ActionToday"] != "false":
@@ -1229,7 +1374,7 @@ def area_ui():
 
 
 AREAS = {"startup": area_startup, "places": area_places, "behaviour": area_behaviour, "hh": area_hh, "fixes": area_fixes, "day": area_day,
-         "migrated": area_migrated, "moved": area_moved, "dialogues": area_dialogues, "ui": area_ui}
+         "migrated": area_migrated, "moved": area_moved, "roaming": area_roaming,"dialogues": area_dialogues, "ui": area_ui}
 
 if __name__ == "__main__":
     wanted = [a for a in sys.argv[1:] if a in AREAS] or list(AREAS)

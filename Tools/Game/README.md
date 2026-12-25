@@ -45,7 +45,7 @@ through the payout and the morning activity: daily resets, schedule rules), `mig
 the pack on 2026-11-02: the Harbor Home talk panel, no random bedroom events in the house, the world map's
 character icons - each with a control), `moved` (the rest of the plugin, moved later that day: the bedroom buttons
 and TV copied into Harbor Home, the affection effect, waking up there after a night slept there - each against the
-game's original),
+game's original), `roaming` (HarborHome_Roaming off keeps every visitor where they are, on moves them again),
 `dialogues` (every dialogue from its own place, every choice over repeated plays, each line read off the box,
 scene pictures, unfilled `{tags}`, coverage), `ui` (canvases and SMSAndroids' own screens). Results go to
 `%TEMP%\SMSAndroids-ingame\run-<time>\`: `report.md`, `steps.jsonl`, `shots\`, `ui\`.
@@ -56,12 +56,13 @@ prints one, and `ui-graft <spec> <out>` builds a UI extension of it with ModForg
 
 `pack_logic.py` writes `logic.txt` (every rule and dialogue start, readably) and `consistency.txt` (values a
 variable is compared to that nothing sets, variables nothing uses, scenes nothing shows). Compare with the mod
-before ModForge (`git show d42d17d:SMSAndroids/<file>`) when judging what the pack is meant to do.
+before ModForge (`git show c18b783:SMSAndroids/<file>`) when judging what the pack is meant to do.
 
 Drive a running copy by hand with `bridge.py`: `mf` is ModForge's bridge (its commands are listed in
 `SMSModForge/Tools/Game/bridge.ps1`), `sa` is SMSAndroids' (`TestBridge/TestBridge.cs`: `state`, `errors`,
 `signal`, `busts`, `cg`, `canvases`, `ui`, `at`, `xf`, `particles`, `hover`, `track`). `look_map.py <name>` takes
-1080p shots of the world map's character icons and the Harbor Home talk cards, with a crowd.
+1080p shots of the world map's character icons and the Harbor Home talk cards, with a crowd; `look_glow.py <name>`
+measures what moves on them frame by frame (the strips' breathing line and shine, a talk card held down).
 
 ```
 python -I Tools\Game\bridge.py mf "travel pack:SMSAndroidsPack.SecretBeach" "wait 3" "shot beach"

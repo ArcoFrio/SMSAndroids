@@ -40,7 +40,7 @@ namespace SMSAndroidsTestBridge
     [BepInPlugin(pluginGuid, "SMSAndroids test bridge", "1.0.0")]
     internal sealed class TestBridge : BaseUnityPlugin
     {
-        public const string pluginGuid = "treboy.starmakerstory.smsandroids.testbridge";
+        public const string pluginGuid = "mrmodman.starmakerstory.smsandroids.testbridge";
 
         private string _dir;
         private StreamWriter _results;
@@ -202,6 +202,40 @@ namespace SMSAndroidsTestBridge
                     Say("ok at " + rest + ": " + (hits.Count == 0 ? "(nothing)" : string.Join(" | ", hits.OrderByDescending(h => h.Key).Select(h => h.Value).Take(12).ToArray())));
                     break;
                 }
+                case "effects":
+                {
+                    // effects <path>: every ParallaxMouseEffect at or under an object, with the fields the game moves
+                    // it by - what a pack object really drifts at, inheritance from the back picture included.
+                    var target = Find(rest);
+                    if (target == null) { Say("error effects: no " + rest); break; }
+                    var lines = new List<string>();
+                    foreach (var b in target.GetComponentsInChildren<Behaviour>(true))
+                    {
+                        if (b == null || b.GetType().Name != "ParallaxMouseEffect") continue;
+                        var t = b.GetType();
+                        object F(string n) => t.GetField(n)?.GetValue(b);
+                        lines.Add(b.name + " strength " + F("parallaxStrength") + " reversed " + F("reversed") + " enabled " + b.enabled);
+                    }
+                    Say("ok effects " + rest + ": " + string.Join(" | ", lines.ToArray()));
+                    break;
+                }
+                case "fades":
+                {
+                    // fades <path>: every active FadeInSprite at or under an object - its duration and how opaque the
+                    // sprite it fades is right now (at the end of this frame's updates).
+                    var target = Find(rest);
+                    if (target == null) { Say("error fades: no " + rest); break; }
+                    var lines = new List<string>();
+                    foreach (var b in target.GetComponentsInChildren<Behaviour>(false))
+                    {
+                        if (b == null || b.GetType().Name != "FadeInSprite") continue;
+                        var sr = b.GetComponent<SpriteRenderer>();
+                        lines.Add(b.name + " duration " + b.GetType().GetField("FadeDuration")?.GetValue(b)
+                                  + " alpha " + (sr != null ? N(sr.color.a) : "-"));
+                    }
+                    Say("ok fades " + rest + " at " + N(Time.realtimeSinceStartup) + ": " + string.Join(" | ", lines.ToArray()));
+                    break;
+                }
                 case "xf":
                 {
                     // xf <path>: where an object is, locally, and whether it is up.
@@ -266,10 +300,12 @@ namespace SMSAndroidsTestBridge
                     var x = target.Value;
                     if (x == null) continue;
                     var rt = x as RectTransform;
+                    var group = x.GetComponent<CanvasGroup>();
                     lines.Add(t + "\t" + target.Key + "\tactive " + x.gameObject.activeInHierarchy + "\tlocalRotZ " + N(x.localEulerAngles.z)
                               + "\tworldRotZ " + N(x.eulerAngles.z) + "\tlocalScale " + N(x.localScale.x) + "," + N(x.localScale.y)
                               + "\tlossyScale " + N(x.lossyScale.x) + "\tanchored " + (rt != null ? N(rt.anchoredPosition.x) + "," + N(rt.anchoredPosition.y) : "-")
-                              + "\tworld " + N(x.position.x) + "," + N(x.position.y));
+                              + "\tworld " + N(x.position.x) + "," + N(x.position.y)
+                              + "\tgroupAlpha " + (group != null ? N(group.alpha) : "-"));
                 }
                 // At the end of the frame: what is drawn, after every LateUpdate has had its say.
                 yield return new WaitForEndOfFrame();

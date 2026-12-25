@@ -2,7 +2,8 @@
 
 How the parallax layering of places and the Mountain Lab vat monsters were made (Nov 2026), so the work can go on
 from here. Written for an agent; the author is **Arco**. What was done and what is still open is in
-[AI-GEN-HANDOFF-2026-11-26.md](AI-GEN-HANDOFF-2026-11-26.md).
+[AI-GEN-HANDOFF-2026-11-26.md](AI-GEN-HANDOFF-2026-11-26.md). NPC sprites and their placement in the rooms:
+[GUIDE-NPC-SPRITES.md](GUIDE-NPC-SPRITES.md).
 
 **Path shorthands** used below (never write the real user folder into tracked files):
 
@@ -36,6 +37,13 @@ Checked against the game's decompiled `ParallaxMouseEffect.cs`, SMSModForge's `P
   - root: `parallaxStrength = 0.79 * S_root`
   - child (secondary or object): `own = |S - S_root|`, `reversed = S < S_root`
   - `parallaxDisabled: true` on an object = it moves with the root.
+  - **An unset `parallaxReversed` is not `false`.** An object is a clone of the back picture (or gets a copy of its
+    effect), built after the back picture is set up, so it keeps the back picture's reversal. With a reversed back
+    picture (the usual case: it moves less than the root) every object meant to move forward must say
+    `"parallaxReversed": false`, or it moves at `S_root - own` instead of `S_root + own`. Found 28 Nov 2026 (the
+    corridors' near walls moved least of all); `sms_parallax.py` now reads it the game's way, and
+    `<Tools>\set_not_reversed.py` sets the key. Measure a place in the test copy with the test bridge's `effects
+    5_Levels/<level>` (strength, reversed, enabled of every layer).
   `sms_parallax.design_to_pack(s_base, s_child)` does it.
 - **The camera** (orthographic 5.4, 19.2 x 10.8 units) shows art **x 170-1878, y 88-1048** of the 2048 x 1136
   picture, plus the layers' travel at the screen edges. Older notes say 301-1651 / 174-934; that was wrong.

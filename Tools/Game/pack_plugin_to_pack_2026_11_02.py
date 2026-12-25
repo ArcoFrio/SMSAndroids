@@ -370,6 +370,8 @@ for i, name in enumerate(TALKERS):
                     # Hover: the game's own springy grow, as on its quest journal's tabs (attached by name).
                     components=[{"type": "UIHoverBounce", "bounceType": "Scale", "bounceAmount": 1.05, "speed": 12,
                                  "bounciness": 0.3}],
+                    # Held: eases a little smaller until let go (ModForge #19), in place of the game's dip on click.
+                    pressScale=0.95,
                     # Arriving: everything drawn sits in Body, which fades in while growing into place. On a child,
                     # so the hover's scaling of the card and this one never pull at the same transform.
                     children=[ui("Body", rect(size=(0, 0), amin=(0, 0), amax=(1, 1)),
@@ -497,7 +499,7 @@ def piece(name, r, sprite, tint="#FFFFFFFF"):
     return ui(name, r, image=img(sprite, tint, raycast=False), components=behind)
 
 
-def strip(conditions, beside, pos):
+def strip(conditions, beside, pos, beat=0):
     """One row of portrait tiles on a navy plate, sized to whoever is in it.
 
     A ContentSizeFitter (one of the game's components, attached by name) makes the plate exactly as long as the
@@ -506,6 +508,8 @@ def strip(conditions, beside, pos):
     itself a picture's own size would count as the plate's size). The cut corners are pictures at their own size;
     the middle and the top edge are flat colour stretched, so nothing shaped is ever resized. Under it, the game's
     own sparkle divider in the accent. A leader line ties it to a place's button; a wedge points up at a district's.
+    The line breathes (a bloom under it, ModForge's loop) and a shine runs along it now and then; beat staggers
+    both, so strips showing together do not pulse in step.
     beside: True for a place's button (the plate runs out to its right), False for a district's (centred under it)."""
     tile, cap = 30, 12
     sparkle = "#%02X%02X%02XFF" % tuple(int(v + (255 - v) * 0.35) for v in map_badges.rgb(ACCENT)[:3])
@@ -517,8 +521,19 @@ def strip(conditions, beside, pos):
               piece("EndR", rect(size=(cap, -cap), amin=(1, 0), amax=(1, 1), pivot=(1, 1)), fill),
               piece("CornerBR", rect(size=(cap, cap), amin=(1, 0), amax=(1, 0), pivot=(1, 0)), ART + "PlateCornerBR.png"),
               piece("Edge", rect(size=(-cap, map_badges.LINE), amin=(0, 1), amax=(1, 1), pivot=(1, 1)), ART + "PlateEdge.png"),
+              dict(piece("Glow", rect(size=(36, map_badges.GLOW[1]), amin=(0, 0), amax=(1, 0), pos=(0, -1)),
+                         ART + "LineGlow.png", ACCENT + "FF"),
+                   loop={"alpha": [0.3, 1.0], "seconds": 2.6, "delay": round(beat * 0.45 % 2.6, 2)}),
               piece("Sparkle", rect(size=(36, 12), amin=(0, 0), amax=(1, 0), pivot=(0.5, 0.5), pos=(0, -1)),
                     "LineTextFrame_06_White_Line", sparkle),
+              # The shine: a streak swept past the line's whole length, inside a softly clipped track the line's
+              # size, so it fades in and out at the ends of a strip of any length.
+              ui("Shine", rect(size=(36, 12), amin=(0, 0), amax=(1, 0), pos=(0, -1)),
+                 components=behind + [{"type": "RectMask2D", "softness": {"x": 30, "y": 0}}],
+                 children=[ui("Streak", rect(size=map_badges.SHINE, amin=(0, 0.5), amax=(0, 0.5), pivot=(1, 0.5)),
+                              image=img(ART + "LineShine.png", "#EAF4FFFF", raycast=False),
+                              loop={"moveFrom": [0, 0], "moveTo": [8 * tile + 2 * cap + 36 + map_badges.SHINE[0] + 10, 0],
+                                    "seconds": 2.2, "pause": 3.5, "delay": round(beat * 0.8 % 5.7, 2)})]),
               piece("Leader", rect(size=(16, 6), amin=(0, 0.5), amax=(0, 0.5), pivot=(1, 0.5)), ART + "Leader.png")
               if beside else
               piece("Notch", rect(size=(12, 6), amin=(0.5, 1), amax=(0.5, 1), pivot=(0.5, 0)), ART + "Notch.png")]
@@ -547,10 +562,11 @@ def strip(conditions, beside, pos):
 grafts = []
 for button in dict.fromkeys(b for _, b in LOCATION_TO_BUTTON):
     grafts.append({"bind": "Radial_Buttons/" + button,
-                   "node": strip([cmp("MapSpot_" + c, button) for c in MAP_CHARS], True, (32 + 16, 0))})
+                   "node": strip([cmp("MapSpot_" + c, button) for c in MAP_CHARS], True, (32 + 16, 0), len(grafts))})
 for group in dict.fromkeys(b.split("/")[0] for _, b in LOCATION_TO_BUTTON):
     grafts.append({"bind": "District_Buttons/" + DISTRICT[group],
-                   "node": strip([starts("MapSpot_" + c, group + "/") for c in MAP_CHARS], False, (0, -(46 + 8)))})
+                   "node": strip([starts("MapSpot_" + c, group + "/") for c in MAP_CHARS], False, (0, -(46 + 8)),
+                                 len(grafts))})
 
 with tempfile.TemporaryDirectory() as tmp:
     spec, made = os.path.join(tmp, "spec.json"), os.path.join(tmp, "ui.json")

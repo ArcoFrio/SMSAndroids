@@ -8,6 +8,7 @@ borders, so a picture shown much smaller than it is drawn breaks up, and a shape
 straight edges and solid fills stretch cleanly, so the plate's middle and lines are stretched and only its corners
 are pictures. One object per face keeps the pack's manifest small.
 """
+import math
 import os
 import sys
 
@@ -130,6 +131,50 @@ def notch(accent):
     return img.resize((w, h), Image.BOX)
 
 
+GLOW = (64, 22)               # the bloom under the sparkle line, stretched along it, on a 1080p screen
+SHINE = (40, 10)              # the bright streak that runs along the line
+
+
+def _soft(size, along, across, peak):
+    """White, fading out to every edge: along(u) and across(v) give the alpha's shape, u and v from -1 to 1."""
+    w, h = size[0] * X, size[1] * X
+    im = Image.new("RGBA", (w, h))
+    px = im.load()
+    for y in range(h):
+        v = (y + 0.5) / h * 2 - 1
+        for x in range(w):
+            u = (x + 0.5) / w * 2 - 1
+            px[x, y] = (255, 255, 255, round(255 * min(1.0, peak * along(u) * across(v))))
+    return im
+
+
+def line_glow():
+    """A bloom stretched under the line: even along most of it, gone at the ends, soft above and below.
+    White, so the node's tint colours it."""
+    def along(u):
+        t = min(1.0, (1 - abs(u)) / 0.35)
+        return t * t * (3 - 2 * t)
+    return _soft(GLOW, along, lambda v: math.exp(-(v * v) / (2 * 0.32 ** 2)), 0.85)
+
+
+def line_shine():
+    """A short streak of light, a bright core in a faint halo."""
+    def core(u, v):
+        return math.exp(-(u * u) / (2 * 0.3 ** 2)) * math.exp(-(v * v) / (2 * 0.2 ** 2))
+
+    def halo(u, v):
+        return 0.4 * math.exp(-(u * u) / (2 * 0.5 ** 2)) * math.exp(-(v * v) / (2 * 0.45 ** 2))
+    w, h = SHINE[0] * X, SHINE[1] * X
+    im = Image.new("RGBA", (w, h))
+    px = im.load()
+    for y in range(h):
+        v = (y + 0.5) / h * 2 - 1
+        for x in range(w):
+            u = (x + 0.5) / w * 2 - 1
+            px[x, y] = (255, 255, 255, round(255 * min(1.0, core(u, v) + halo(u, v))))
+    return im
+
+
 CARD = (128, 196)            # the Harbor Home talk card on a 1080p screen
 CARD_CUT = 12
 NAME_TAB = 26                # the accent tab across its foot, where her name is
@@ -208,7 +253,8 @@ def make(pack, out_dir, names, accent=ACCENT):
     wanted = {"Tile%s.png" % n: tile(faces[n], accent) for n in names}
     wanted.update({"PlateCornerTL.png": plate_corner(False, accent), "PlateCornerBR.png": plate_corner(True, accent),
                    "PlateFill.png": Image.new("RGBA", (4, 4), NAVY), "PlateEdge.png": Image.new("RGBA", (4, 4), rgb(accent)),
-                   "Leader.png": leader(accent), "Notch.png": notch(accent)})
+                   "Leader.png": leader(accent), "Notch.png": notch(accent),
+                   "LineGlow.png": line_glow(), "LineShine.png": line_shine()})
     changed = []
     for name, img in wanted.items():
         to = os.path.join(out_dir, name)

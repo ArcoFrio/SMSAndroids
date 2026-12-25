@@ -268,7 +268,7 @@ if GIFT_UI["nodes"][0]["name"] == "GiftWindow" and GIFT_UI["nodes"][0]["children
                             ui("Icon", rect((0, 22), (104, 104)), image=img(art, raycast=False, aspect=True)),
                             ui("Name", rect((0, -58), (138, 44)), text=txt(label, 26, auto=(15, 26))),
                         ]))
-    nothing = ui("Nothing", rect((0, -40), (900, 120)), text=txt("You have nothing to give right now.", 34, "#AFC3E6FF"),
+    nothing = ui("Nothing", rect((0, -40), (900, 120)), text=txt("You have no gifts.", 34, "#AFC3E6FF"),
                  activeConditions=[owned(g, negate=True) for _, g, _ in GIFTS])
     window = ui("GiftWindow", rect(amin=(0, 0), amax=(1, 1), size=(0, 0)), children=[
         ui("Dim", rect(amin=(0, 0), amax=(1, 1), size=(0, 0)), image=img("Rounded", "#00000080", "Sliced")),
@@ -278,7 +278,6 @@ if GIFT_UI["nodes"][0]["name"] == "GiftWindow" and GIFT_UI["nodes"][0]["children
            children=[
                ui("Accent", rect((0, 0), (-120, 6), (0, 1), (1, 1), (0.5, 1)), image=img("Semi Rounded", ACCENT + "FF", "Sliced", raycast=False)),
                ui("Title", rect((0, -78), (900, 84), (0.5, 1), (0.5, 1)), text=txt("Give a gift", 66, font="Barton SDF")),
-               ui("Subtitle", rect((0, -132), (900, 40), (0.5, 1), (0.5, 1)), text=txt("Pick something from your bag.", 30, "#AFC3E6FF")),
                ui("Close", rect((-62, -62), (76, 76), (1, 1), (1, 1)), image=img("Circle - 256", RAISED), hoverTint=ACCENT + "FF",
                   onClick=[{"type": "SetGameObjectActive", "params": {"kind": "UI", "target": "giftui", "active": "false"}},
                            setv("Gifting_Target", ""), RESTORE_HUD],
@@ -446,12 +445,13 @@ for show, file, counter, choice_id, exit_id, end_id in SHOWS:
     count = max(episodes) + 1 if episodes else 1
     # Before the show: it is no longer waiting, and the TV is the screen.
     opening = node({"nodes": nodes}, roots[0])
-    opening["actionsOnStart"] = [setv("HarborHome_Movie", ""), go_active("X_Movies", True)] + opening["actionsOnStart"]
+    opening["actionsOnStart"] = [setv("HarborHome_Movie", ""), setv("HarborHome_LastMovie", ""), go_active("X_Movies", True)] + opening["actionsOnStart"]
     # After it: the next episode next time, round to the first; the room's follow-up may play.
     nodes.append(text_node(end_id, "", "", timeout=0.1,
                            start=[{"type": "LeaveBust", "params": {"actor": a}} for a in sorted({n["actor"] for n in nodes} & set(VANILLA_ACTORS.values()))] +
                                  [go_active("X_Movies", False),
                                   {"type": "IncrementVariable", "params": {"name": counter, "delta": "1", "source": "vanilla"}},
+                                  setv("HarborHome_LastMovie", show),
                                   setv("HarborHome_MovieOver", "true")]))
     roots.append(end_id)
     put_in_place(d["dialogues"], "key", key, {

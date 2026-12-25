@@ -4,7 +4,9 @@ How Arco generates character art for the mod (busts, NPC sprites, CG scenes, mon
 body proportions he wants. Read from the metadata of his own pictures (472 PNGs under
 `<Forge>\output\- STARMAKER MOD-\Sources\<Character>\`, newest: Rapi, Anis) and from his notes during the vat-monster
 rounds (Nov 2026). Path shorthands: `<AI Gen>` = `%USERPROFILE%\source\repos\- AI Gen`, `<Forge>` =
-`<AI Gen>\sd-webui-forge-neo`. The LoRAs and their triggers are in [GUIDE-LORAS.md](GUIDE-LORAS.md).
+`<AI Gen>\sd-webui-forge-neo`. The LoRAs and their triggers are in [GUIDE-LORAS.md](GUIDE-LORAS.md); turning a
+picture into an NPC sprite (background removal, Pixelize, outline, blinks, placement) is in
+[GUIDE-NPC-SPRITES.md](GUIDE-NPC-SPRITES.md).
 
 **Start from his format, not a generic one.** Most problems in the monster rounds (breasts spreading apart, wrong
 proportions) came from drifting away from it. To read any of his pictures' settings: Forge's PNG Info tab, or
